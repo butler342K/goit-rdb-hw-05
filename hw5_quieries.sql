@@ -9,13 +9,12 @@ WHERE od.order_id IN (SELECT id FROM orders WHERE shipper_id = 3);
 
 -- 3.1 strange embedded request
 SELECT *
-FROM order_details
-WHERE id IN (SELECT id FROM order_details WHERE quantity > 10);
+FROM (SELECT order_id, quantity FROM order_details WHERE quantity > 10) AS qnt_more_than_10
+;
 
 -- 3.2 strange embedded request. avg quantity
 SELECT order_id, AVG(quantity) AS avg_qnt
-FROM order_details
-WHERE id IN (SELECT id FROM order_details WHERE quantity > 10)
+FROM (SELECT order_id, quantity FROM order_details WHERE quantity > 10) AS qnt_more_than_10
 GROUP BY order_id;
 
 -- 4. avg quantity (with)
